@@ -1,0 +1,39 @@
+services:
+  app:
+    build: .
+    container_name: jogos_app
+    ports:
+      - "${APP_PORT}:80"
+    environment:
+      DB_HOST: ${DB_HOST}
+      DB_PORT: ${DB_PORT}
+      DB_NAME: ${DB_NAME}
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+    depends_on:
+      - db
+    networks:
+      - jogos_network
+
+  db:
+    image: postgres:16
+    container_name: jogos_db
+    restart: always
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - "5432:5432"
+    volumes:
+      - jogos_postgres_data:/var/lib/postgresql/data
+      - ./sql/init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - jogos_network
+
+volumes:
+  jogos_postgres_data:
+
+networks:
+  jogos_network:
+    driver: bridge

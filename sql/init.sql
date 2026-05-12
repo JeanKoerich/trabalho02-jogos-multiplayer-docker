@@ -1,0 +1,18 @@
+CREATE TABLE IF NOT EXISTS jogadores (
+    id SERIAL PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL,
+    apelido VARCHAR(50) NOT NULL,
+    email VARCHAR(120),
+    status VARCHAR(20) NOT NULL DEFAULT 'offline',
+    criado_em TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS partidas (
+    id SERIAL PRIMARY KEY,
+    jogador1 VARCHAR(100) NOT NULL,
+    jogador2 VARCHAR(100) NOT NULL,
+    pontos_jogador1 INTEGER NOT NULL,
+    pontos_jogador2 INTEGER NOT NULL,
+    status VARCHAR(30) NOT NULL DEFAULT 'finalizada',
+    criada_em TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
